@@ -36,7 +36,8 @@ This mod is available for the following Minecraft versions:
 `26.1.2`
 `26.2`
 `26.3`
-`26`
+`26.4`
+`26.4.1`
 
 ## Client and Server Support
 

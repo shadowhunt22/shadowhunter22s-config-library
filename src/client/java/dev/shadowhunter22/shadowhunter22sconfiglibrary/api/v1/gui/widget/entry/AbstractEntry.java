@@ -15,6 +15,7 @@ import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.narration.NarratableEntry;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
+import net.minecraft.client.gui.narration.NarrationTrigger;
 import net.minecraft.network.chat.Component;
 
 public abstract class AbstractEntry implements GuiEventListener, Renderable, NarratableEntry {
@@ -62,7 +63,7 @@ public abstract class AbstractEntry implements GuiEventListener, Renderable, Nar
 	}
 
 	@Override
-	public NarrationPriority narrationPriority() {
+	public NarrationPriority narrationPriority(NarrationTrigger narrationTrigger) {
 		if (this.isFocused()) {
 			return NarratableEntry.NarrationPriority.FOCUSED;
 		} else {

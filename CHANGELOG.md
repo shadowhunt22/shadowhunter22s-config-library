@@ -2,7 +2,7 @@
 
 Changes: 
 
-- Updated to 26.4-snapshot-10
+- Updated to 26.4.1.
 - Bumped version.
 
 <hr>
