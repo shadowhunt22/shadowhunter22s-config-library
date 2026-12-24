@@ -55,6 +55,14 @@ public class ConfigOptionsList extends ContainerObjectSelectionList<ConfigOption
 		return this.width - 10;
 	}
 
+	@Override
+	protected void extractListBackground(GuiGraphicsExtractor graphics) {
+	}
+
+	@Override
+	protected void extractListSeparators(GuiGraphicsExtractor graphics) {
+	}
+
 	public static abstract class Entry extends ContainerObjectSelectionList.Entry<Entry> {
 		private final List<AbstractWidget> widgets = new ArrayList<>();
 

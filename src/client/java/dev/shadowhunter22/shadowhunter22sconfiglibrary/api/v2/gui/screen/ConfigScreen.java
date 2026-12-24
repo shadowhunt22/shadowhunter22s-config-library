@@ -1,9 +1,7 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.gui.screen;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.schema.ConfigSchema;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.ConfigOptionsList;
 
 import net.minecraft.client.gui.screens.Screen;
 
@@ -16,26 +14,10 @@ public class ConfigScreen extends AbstractConfigScreen {
 	protected void init() {
 		ConfigSchema schema = this.manager.getSchema();
 
-		// for (ConfigSchema.Category category : schema.categories()) {
-		// 	this.createCategory(category);
-		// }
-
-		this.addRenderableWidget(this.createCategory(schema.categories().getFirst()));
-	}
-
-	private ConfigOptionsList createCategory(ConfigSchema.Category category) {
-		ConfigOptionsList list = new ConfigOptionsList(this.minecraft, this.width, this.height, 54);
-
-		for (ConfigOption<?> option : category.options()) {
-			list.addOption(this.manager, option);
+		if (schema.categories().size() > 1) {
+			this.addTabWidget();
+		} else {
+			this.addRenderableWidget(this.createCategory(schema.categories().getFirst()));
 		}
-
-		for (ConfigSchema.Section section : category.sections()) {
-			for (ConfigOption<?> option : section.options()) {
-				list.addOption(this.manager, option);
-			}
-		}
-
-		return list;
 	}
 }
