@@ -39,7 +39,12 @@ dependencies {
 
 test {
 	useJUnitPlatform()
+	workingDir = file("runTest")
+	doFirst {
+		workingDir.mkdirs()
+	}
 }
+
 
 processResources {
 	inputs.property "version", project.version
