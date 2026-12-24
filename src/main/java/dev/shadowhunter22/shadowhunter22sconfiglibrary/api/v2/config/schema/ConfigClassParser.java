@@ -105,10 +105,10 @@ public final class ConfigClassParser {
 		}
 	}
 
-	private static <T> BooleanConfigOption<Boolean> createBooleanOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
+	private static <T> BooleanConfigOption createBooleanOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
 		boolean defaultValue = field.getBoolean(defaultConfig);
 
-		return new BooleanConfigOption<>(
+		return new BooleanConfigOption(
 				configClass.getDeclaredAnnotation(Config.class).name(),
 				config,
 				field,
@@ -116,7 +116,7 @@ public final class ConfigClassParser {
 		);
 	}
 
-	private static <T> IntegerConfigOption<Integer> createIntegerOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
+	private static <T> IntegerConfigOption createIntegerOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
 		int defaultValue = field.getInt(defaultConfig);
 
 		int min, max;
@@ -136,7 +136,7 @@ public final class ConfigClassParser {
 			);
 		}
 
-		return new IntegerConfigOption<>(
+		return new IntegerConfigOption(
 				configClass.getDeclaredAnnotation(Config.class).name(),
 				config,
 				field,
@@ -146,7 +146,7 @@ public final class ConfigClassParser {
 		);
 	}
 
-	private static <T> FloatConfigOption<Float> createFloatOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
+	private static <T> FloatConfigOption createFloatOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
 		float defaultValue = field.getFloat(defaultConfig);
 
 		float min, max;
@@ -166,7 +166,7 @@ public final class ConfigClassParser {
 			);
 		}
 
-		return new FloatConfigOption<>(
+		return new FloatConfigOption(
 				configClass.getDeclaredAnnotation(Config.class).name(),
 				config,
 				field,
@@ -176,7 +176,7 @@ public final class ConfigClassParser {
 		);
 	}
 
-	private static <T> DoubleConfigOption<Double> createDoubleOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
+	private static <T> DoubleConfigOption createDoubleOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
 		double defaultValue = field.getDouble(defaultConfig);
 
 		double min, max;
@@ -197,7 +197,7 @@ public final class ConfigClassParser {
 		}
 
 
-		return new DoubleConfigOption<>(
+		return new DoubleConfigOption(
 				configClass.getDeclaredAnnotation(Config.class).name(),
 				config,
 				field,

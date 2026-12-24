@@ -3,6 +3,18 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui;
 import java.util.ArrayList;
 import java.util.List;
 
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.NumberConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.BooleanConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.DoubleConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.EnumConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.FloatConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.IntegerConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry.BooleanEntry;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry.EnumEntry;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry.SliderEntry;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -19,6 +31,17 @@ public class ConfigOptionsList extends ContainerObjectSelectionList<ConfigOption
 	}
 
 	public void add(ConfigOptionsList.Entry entry) {
+		this.addEntry(entry);
+	}
+
+	public void addOption(ConfigManager<?> manager, ConfigOption<?> option) {
+		ConfigOptionsList.Entry entry = switch(option) {
+			case BooleanConfigOption booleanConfigOption -> new BooleanEntry(manager, booleanConfigOption);
+			case NumberConfigOption<? extends Number> numberConfigOption -> new SliderEntry<>(manager, numberConfigOption);
+			case EnumConfigOption<?> enumConfigOption -> new EnumEntry<>(manager, enumConfigOption);
+			default -> throw new IllegalStateException("Unexpected value: " + option);
+		};
+
 		this.addEntry(entry);
 	}
 

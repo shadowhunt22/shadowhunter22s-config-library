@@ -18,7 +18,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Internal
 public class BooleanEntry extends ConfigOptionEntry<Boolean> {
-	public BooleanEntry(ConfigManager<?> manager, BooleanConfigOption<Boolean> option) {
+	public BooleanEntry(ConfigManager<?> manager, BooleanConfigOption option) {
 		super(manager, option);
 	}
 

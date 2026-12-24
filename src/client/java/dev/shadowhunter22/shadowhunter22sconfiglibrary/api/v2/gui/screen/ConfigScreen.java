@@ -2,10 +2,8 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.gui.screen;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.BooleanConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.schema.ConfigSchema;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.ConfigOptionsList;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry.BooleanEntry;
 
 import net.minecraft.client.gui.screens.Screen;
 
@@ -29,26 +27,15 @@ public class ConfigScreen extends AbstractConfigScreen {
 		ConfigOptionsList list = new ConfigOptionsList(this.minecraft, this.width, this.height, 54);
 
 		for (ConfigOption<?> option : category.options()) {
-			this.addOption(list, option);
+			list.addOption(this.manager, option);
 		}
 
 		for (ConfigSchema.Section section : category.sections()) {
 			for (ConfigOption<?> option : section.options()) {
-				this.addOption(list, option);
+				list.addOption(this.manager, option);
 			}
 		}
 
 		return list;
-	}
-
-	private void addOption(ConfigOptionsList list, ConfigOption<?> option) {
-		ConfigOptionsList.Entry entry = switch(option) {
-			case BooleanConfigOption<?> booleanConfigOption -> new BooleanEntry(this.manager, (BooleanConfigOption<Boolean>) booleanConfigOption);
-			default -> null;
-		};
-
-		if (entry != null) {
-			list.add(entry);
-		}
 	}
 }

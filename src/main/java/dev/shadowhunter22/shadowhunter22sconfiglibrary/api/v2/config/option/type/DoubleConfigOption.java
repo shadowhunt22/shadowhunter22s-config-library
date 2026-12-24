@@ -8,12 +8,14 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.typ
 import java.lang.reflect.Field;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.NumberConfigOption;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
-import net.minecraft.network.chat.Component;
-
-public class DoubleConfigOption<T extends Double> extends NumberConfigOption<T> {
-	public DoubleConfigOption(String definition, Object config, Field field, T min, T max, T defaultValue) {
+public class DoubleConfigOption extends NumberConfigOption<Double> {
+	public DoubleConfigOption(String definition, Object config, Field field, Double min, Double max, Double defaultValue) {
 		super(definition, config, field, min, max, defaultValue);
+	}
+
+	@Override
+	public Double converter(double value) {
+		return Math.round(value * 100.0) / 100.0;
 	}
 }

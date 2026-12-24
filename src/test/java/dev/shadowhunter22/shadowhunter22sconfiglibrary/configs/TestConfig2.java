@@ -30,11 +30,11 @@ public class TestConfig2 {
 
 	public boolean TEST_3 = true;
 
+	Location TEST_4 = Location.TopLeft;
+
 	@Config.Gui.Category
 	@Config.Gui.Section
-	public boolean TEST_4 = false;
-
-	Location TEST_5 = Location.TopLeft;
+	public boolean TEST_5 = false;
 
 	@Config.Gui.Section
 	Location TEST_6 = Location.TopRight;

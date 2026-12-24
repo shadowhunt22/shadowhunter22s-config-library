@@ -12,8 +12,13 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
 
-public class FloatConfigOption<T extends Float> extends NumberConfigOption<T> {
-	public FloatConfigOption(String definition, Object config, Field field, T min, T max, T defaultValue) {
+public class FloatConfigOption extends NumberConfigOption<Float> {
+	public FloatConfigOption(String definition, Object config, Field field, Float min, Float max, Float defaultValue) {
 		super(definition, config, field, min, max, defaultValue);
+	}
+
+	@Override
+	public Float converter(double value) {
+		return Math.round(value * 100.0f) / 100.0f;
 	}
 }

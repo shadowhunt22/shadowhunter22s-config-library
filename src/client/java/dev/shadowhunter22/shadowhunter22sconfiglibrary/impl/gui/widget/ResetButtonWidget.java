@@ -28,10 +28,10 @@ public class ResetButtonWidget extends AbstractButtonWidget {
 
 		this.option = option;
 
-		if (this.option instanceof FloatConfigOption<?> floatConfigOption) {
+		if (this.option instanceof FloatConfigOption floatConfigOption) {
 			float epsilon = 0.00001f;
 			this.active = Math.abs(floatConfigOption.getValue() - floatConfigOption.getDefaultValue()) > epsilon;
-		} else if (this.option instanceof DoubleConfigOption<?> doubleConfigOption) {
+		} else if (this.option instanceof DoubleConfigOption doubleConfigOption) {
 			float epsilon = 0.00001f;
 			this.active = Math.abs(doubleConfigOption.getValue() - doubleConfigOption.getDefaultValue()) > epsilon;
 		} else {
@@ -48,13 +48,13 @@ public class ResetButtonWidget extends AbstractButtonWidget {
 	}
 
 	private int getV() {
-		if (this.option instanceof FloatConfigOption<?> floatConfigOption) {
+		if (this.option instanceof FloatConfigOption floatConfigOption) {
 			float epsilon = 0.00001f;
 
 			if (Math.abs(floatConfigOption.getValue() - floatConfigOption.getDefaultValue()) < epsilon) {
 				return 0;
 			}
-		} else if (this.option instanceof DoubleConfigOption<?> doubleConfigOption) {
+		} else if (this.option instanceof DoubleConfigOption doubleConfigOption) {
 			float epsilon = 0.00001f;
 
 			if (Math.abs(doubleConfigOption.getValue() - doubleConfigOption.getDefaultValue()) < epsilon) {

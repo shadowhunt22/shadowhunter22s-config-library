@@ -12,8 +12,13 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
 
-public class IntegerConfigOption<T extends Integer> extends NumberConfigOption<T> {
-	public IntegerConfigOption(String definition, Object config, Field field, T min, T max, T defaultValue) {
+public class IntegerConfigOption extends NumberConfigOption<Integer> {
+	public IntegerConfigOption(String definition, Object config, Field field, Integer min, Integer max, Integer defaultValue) {
 		super(definition, config, field, min, max, defaultValue);
+	}
+
+	@Override
+	public Integer converter(double value) {
+		return (int) Math.round(value);
 	}
 }

@@ -13,10 +13,10 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
-public class BooleanConfigOption<T extends Boolean> extends ConfigOption<T> {
+public class BooleanConfigOption extends ConfigOption<Boolean> {
 	private final Component enabled, disabled;
 
-	public BooleanConfigOption(String definition, Object config, Field field, T defaultValue) {
+	public BooleanConfigOption(String definition, Object config, Field field, Boolean defaultValue) {
 		super(definition, config, field, defaultValue);
 
 		this.enabled = Component.translatable("option.shadowhunter22s-config-library.enabled");
@@ -25,6 +25,6 @@ public class BooleanConfigOption<T extends Boolean> extends ConfigOption<T> {
 
 	@Override
 	public Component getText() {
-		return this.getValue().booleanValue() ? Component.literal(this.enabled.getString()).withStyle(ChatFormatting.GREEN) : Component.literal(this.disabled.getString()).withStyle(ChatFormatting.RED);
+		return this.getValue() ? Component.literal(this.enabled.getString()).withStyle(ChatFormatting.GREEN) : Component.literal(this.disabled.getString()).withStyle(ChatFormatting.RED);
 	}
 }
