@@ -5,6 +5,7 @@
 
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type;
 
+import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 
@@ -13,47 +14,18 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
 
-public class EnumConfigOption<T extends Enum<T>> implements ConfigOption<T> {
-	private final String key, translationKey, definition;
-
+public class EnumConfigOption<T extends Enum<T>> extends ConfigOption<T> {
 	private final T[] values;
-	private T value;
-	private final T defaultValue;
 
-	public EnumConfigOption(String definition, String key, T[] values, T value, T defaultValue) {
-		this.definition = definition;
+	public EnumConfigOption(String definition, Object config, Field field, T[] values, T defaultValue) {
+		super(definition, config, field, defaultValue);
 
-		this.key = key;
-		this.translationKey = TranslationUtil.translationKey("option", definition, key);
-
-		this.value = value;
-		this.defaultValue = defaultValue;
 		this.values = values;
 	}
 
 	@Override
-	public String getKey() {
-		return this.key;
-	}
-
-	@Override
-	public String getTranslationKey() {
-		return this.translationKey;
-	}
-
-	@Override
 	public Component getText() {
-		return Component.translatable(TranslationUtil.translationKey("option", this.definition, this.key, String.valueOf(this.value)));
-	}
-
-	@Override
-	public T getValue() {
-		return this.value;
-	}
-
-	@Override
-	public void setValue(Object value) {
-		this.value = (T) value;
+		return Component.translatable(TranslationUtil.translationKey("option", this.getDefinition(), this.getKey(), String.valueOf(this.getValue())));
 	}
 
 	public T[] getValues() {
@@ -63,12 +35,9 @@ public class EnumConfigOption<T extends Enum<T>> implements ConfigOption<T> {
 	public void cycle() {
 		List<T> values = Arrays.stream(this.values).toList();
 
-		int index = values.indexOf(this.value);
-		this.value = values.get((index + 1) % values.size());
-	}
+		int index = values.indexOf(this.getValue());
+		T newValue = values.get((index + 1) % values.size());
 
-	@Override
-	public T getDefaultValue() {
-		return this.defaultValue;
+		this.setValue(newValue);
 	}
 }

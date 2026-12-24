@@ -5,18 +5,62 @@
 
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option;
 
+import java.lang.reflect.Field;
+
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
+
 import net.minecraft.network.chat.Component;
 
-public interface ConfigOption<T> {
-	String getKey();
+public abstract class ConfigOption<T> {
+	private final String definition;
+	private final String translationKey;
 
-	String getTranslationKey();
+	private final Object config;
+	private final Field field;
 
-	Component getText();
+	private final T defaultValue;
 
-	T getValue();
+	public ConfigOption(String definition, Object config, Field field, T defaultValue) {
+		this.config = config;
+		this.field = field;
+		this.defaultValue = defaultValue;
 
-	void setValue(Object value);
+		this.definition = definition;
+		this.translationKey = TranslationUtil.translationKey("option", definition, this.getKey());
+	}
 
-	T getDefaultValue();
+	public String getDefinition() {
+		return this.definition;
+	}
+
+	public String getKey() {
+		return this.field.getName();
+	}
+
+	public String getTranslationKey() {
+		return this.translationKey;
+	}
+
+	public abstract Component getText();
+
+	@SuppressWarnings("unchecked")
+	public T getValue() {
+		try {
+			return (T) this.field.get(this.config);
+		} catch (IllegalAccessException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	public void setValue(T value) {
+		try {
+			this.field.set(this.config, value);
+		} catch (IllegalAccessException e) {
+			throw new RuntimeException(e);
+		}
+	}
+
+	public T getDefaultValue() {
+		return this.defaultValue;
+	}
 }

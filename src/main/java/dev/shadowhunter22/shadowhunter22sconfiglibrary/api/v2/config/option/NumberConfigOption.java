@@ -5,12 +5,40 @@
 
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option;
 
-public interface NumberConfigOption<T> extends ConfigOption<T> {
-	T getMin();
+import java.lang.reflect.Field;
 
-	void setMin(Object value);
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
-	T getMax();
+import net.minecraft.network.chat.Component;
 
-	void setMax(Object value);
+public abstract class NumberConfigOption<T> extends ConfigOption<T> {
+	private T min, max;
+
+	public NumberConfigOption(String definition, Object config, Field field, T min, T max, T defaultValue) {
+		super(definition, config, field, defaultValue);
+
+		this.min = min;
+		this.max = max;
+	}
+
+	@Override
+	public Component getText() {
+		return Component.translatable(TranslationUtil.translationKey("option", this.getDefinition(), this.getKey()));
+	}
+
+	public T getMin() {
+		return this.min;
+	}
+
+	public void setMin(T value) {
+		this.min = value;
+	}
+
+	public T getMax() {
+		return this.max;
+	}
+
+	public void setMax(T value) {
+		this.max = value;
+	}
 }

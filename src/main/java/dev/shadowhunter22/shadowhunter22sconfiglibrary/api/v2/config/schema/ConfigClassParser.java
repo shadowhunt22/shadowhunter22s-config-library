@@ -106,22 +106,17 @@ public final class ConfigClassParser {
 	}
 
 	private static <T> BooleanConfigOption<Boolean> createBooleanOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
-		String key = field.getName();
-		boolean value = field.getBoolean(config);
 		boolean defaultValue = field.getBoolean(defaultConfig);
 
 		return new BooleanConfigOption<>(
 				configClass.getDeclaredAnnotation(Config.class).name(),
-				key,
-				value,
+				config,
+				field,
 				defaultValue
 		);
 	}
 
 	private static <T> IntegerConfigOption<Integer> createIntegerOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
-		String key = field.getName();
-
-		int value = field.getInt(config);
 		int defaultValue = field.getInt(defaultConfig);
 
 		int min, max;
@@ -143,18 +138,15 @@ public final class ConfigClassParser {
 
 		return new IntegerConfigOption<>(
 				configClass.getDeclaredAnnotation(Config.class).name(),
-				key,
+				config,
+				field,
 				min,
 				max,
-				value,
 				defaultValue
 		);
 	}
 
 	private static <T> FloatConfigOption<Float> createFloatOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
-		String key = field.getName();
-
-		float value = field.getFloat(config);
 		float defaultValue = field.getFloat(defaultConfig);
 
 		float min, max;
@@ -176,18 +168,15 @@ public final class ConfigClassParser {
 
 		return new FloatConfigOption<>(
 				configClass.getDeclaredAnnotation(Config.class).name(),
-				key,
+				config,
+				field,
 				min,
 				max,
-				value,
 				defaultValue
 		);
 	}
 
 	private static <T> DoubleConfigOption<Double> createDoubleOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
-		String key = field.getName();
-
-		double value = field.getDouble(config);
 		double defaultValue = field.getDouble(defaultConfig);
 
 		double min, max;
@@ -210,26 +199,24 @@ public final class ConfigClassParser {
 
 		return new DoubleConfigOption<>(
 				configClass.getDeclaredAnnotation(Config.class).name(),
-				key,
+				config,
+				field,
 				min,
 				max,
-				value,
 				defaultValue
 		);
 	}
 
 	@SuppressWarnings("unchecked")
 	private static <T, E extends Enum<E>> ConfigOption<?> createEnumOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
-		String key = field.getName();
 		E[] values = ((Enum<E>) field.get(defaultConfig)).getDeclaringClass().getEnumConstants();
-		E value = (E) field.get(config);
 		E defaultValue = (E) field.get(defaultConfig);
 
 		return new EnumConfigOption<>(
 				configClass.getDeclaredAnnotation(Config.class).name(),
-				key,
+				config,
+				field,
 				values,
-				value,
 				defaultValue
 		);
 	}

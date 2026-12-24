@@ -24,8 +24,9 @@ public class BooleanEntry extends ConfigOptionEntry<Boolean> {
 
 	@Override
 	protected List<AbstractWidget> buildButtonWidgets() {
-		AbstractButton button = Button.builder(this.option.getText(), b -> {
+		AbstractButton button = Button.builder(this.option.getText(), _ -> {
 			this.option.setValue(!this.option.getValue());
+
 			super.update();
 		}).bounds(this.getWidth() - 151, 0, 105, 20).build();
 

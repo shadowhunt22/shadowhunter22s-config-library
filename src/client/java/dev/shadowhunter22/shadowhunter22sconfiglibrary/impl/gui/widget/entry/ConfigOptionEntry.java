@@ -19,6 +19,7 @@ import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.network.chat.Component;
 
 import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.Internal
 public abstract class ConfigOptionEntry<T> extends ConfigOptionsList.Entry {
@@ -27,7 +28,7 @@ public abstract class ConfigOptionEntry<T> extends ConfigOptionsList.Entry {
 	protected final ConfigManager<?> manager;
 	protected final ConfigOption<T> option;
 
-	private final AbstractStringWidget label;
+	private final AbstractWidget label;
 	protected final List<AbstractWidget> buttons;
 	private final AbstractButton resetButton;
 
@@ -50,19 +51,20 @@ public abstract class ConfigOptionEntry<T> extends ConfigOptionsList.Entry {
 
 	protected abstract List<AbstractWidget> buildButtonWidgets();
 
-	protected AbstractStringWidget buildLabelWidget() {
+	protected AbstractWidget buildLabelWidget() {
 		return new StringWidget(250, 20, this.translatableText(this.option.getTranslationKey()), this.minecraft.font);
 	}
 
 	protected AbstractButtonWidget buildResetButtonWidget() {
-		return ResetButtonWidget.builder(this.option, button -> {
+		return ResetButtonWidget.builder(this.option, _ -> {
 			this.option.setValue(this.option.getDefaultValue());
+
 			this.update();
 		}).dimensions(this.getWidth() - 45, 0, 20, 20).build();
 	}
 
 	public void update() {
-		// TODO: SAVE CONFIG AND UPDATE CONFIG CLASS FIELDS
+		this.manager.save();
 
 		for (AbstractWidget button : this.buttons) {
 			if (button != null) {
