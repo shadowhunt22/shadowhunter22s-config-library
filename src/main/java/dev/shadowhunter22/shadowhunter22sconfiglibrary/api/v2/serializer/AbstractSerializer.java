@@ -34,7 +34,7 @@ public abstract class AbstractSerializer<T> {
 		}
 	}
 
-	protected T constructConfig(Class<T> configClass) {
+	public T constructConfig(Class<T> configClass) {
 		try {
 			Constructor<T> constructor = configClass.getDeclaredConstructor();
 			constructor.setAccessible(true);

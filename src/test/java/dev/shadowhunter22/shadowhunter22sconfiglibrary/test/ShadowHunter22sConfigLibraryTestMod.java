@@ -6,6 +6,8 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.test;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigRegistry;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig2;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;

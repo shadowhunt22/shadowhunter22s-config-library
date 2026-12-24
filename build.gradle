@@ -9,6 +9,10 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
+base {
+	archivesName = project.archives_base_name
+}
+
 loom {
 	accessWidenerPath = file("src/main/resources/shadowhunter22s-config-library.accesswidener")
 
@@ -22,27 +26,19 @@ loom {
 	}
 }
 
-sourceSets {
-	testmodClient {
-		compileClasspath += main.compileClasspath
-		runtimeClasspath += main.runtimeClasspath
-		compileClasspath += client.compileClasspath
-		runtimeClasspath += client.runtimeClasspath
-	}
-}
-
-base {
-	archivesName = project.archives_base_name
-}
-
-repositories {
-}
+repositories { }
 
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+}
+
+test {
+	useJUnitPlatform()
 }
 
 processResources {

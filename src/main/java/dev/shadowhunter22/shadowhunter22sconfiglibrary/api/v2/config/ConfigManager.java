@@ -4,6 +4,8 @@ import java.nio.file.Path;
 import java.util.function.Function;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.annotation.Config;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.schema.ConfigSchema;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.schema.ConfigClassParser;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.serializer.AbstractSerializer;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.serializer.DefaultSerializer;
 
@@ -11,6 +13,7 @@ import net.fabricmc.loader.api.FabricLoader;
 
 public class ConfigManager<T> {
 	private final T config;
+	private final ConfigSchema schema;
 	private final Config definition;
 
 	private final AbstractSerializer<T> serializer;
@@ -23,6 +26,7 @@ public class ConfigManager<T> {
 		this.definition = configClass.getAnnotation(Config.class);
 		this.serializer = serializer.apply(resolvePath(this.definition));
 		this.config = this.load(configClass);
+		this.schema = ConfigClassParser.parse(configClass, this);
 	}
 
 	public ConfigManager(Class<T> configClass) {
@@ -39,6 +43,10 @@ public class ConfigManager<T> {
 
 	public T getConfig() {
 		return this.config;
+	}
+
+	public ConfigSchema getSchema() {
+		return this.schema;
 	}
 
 	public Config getDefinition() {

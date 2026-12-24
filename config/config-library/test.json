@@ -1,0 +1,9 @@
+{
+  "test1": "Test",
+  "test2": 3,
+  "test3": true,
+  "test4": false,
+  "test5": "topLeft",
+  "test6": "topRight",
+  "test7": "bottomLeft"
+}
