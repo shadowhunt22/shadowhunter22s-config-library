@@ -6,10 +6,12 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.test;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigRegistry;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.gui.screen.ConfigScreen;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig2;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.loader.api.FabricLoader;
 
@@ -47,14 +49,14 @@ public class ShadowHunter22sConfigLibraryTestMod implements ClientModInitializer
 	@Override
 	public void onInitializeClient() {
 		// new TestConfigMigration().migrate();
-		//
-		// ClientTickEvents.START_CLIENT_TICK.register(client -> {
-		// 	if (this.keyMapping.consumeClick()) {
-		// 		// client.gui.setScreen(ConfigRegistry.getConfigScreen(TestConfig.class, client.gui.screen()).get());
-		// 		client.gui.setScreen(ConfigRegistry.getConfigScreen(TestConfig2.class, client.gui.screen()).get());
-		// 		// client.gui.setScreen(new TestConfig2Screen(ConfigRegistry.getConfigManager(TestConfig2.class), client.gui.screen()));
-		// 	}
-		// });
+
+		ClientTickEvents.START_CLIENT_TICK.register(client -> {
+			if (this.keyMapping.consumeClick()) {
+				// client.gui.setScreen(ConfigRegistry.getConfigScreen(TestConfig.class, client.gui.screen()).get());
+				client.gui.setScreen(new ConfigScreen(ConfigRegistry.getConfigManager(TestConfig2.class), client.gui.screen()));
+				// client.gui.setScreen(new TestConfig2Screen(ConfigRegistry.getConfigManager(TestConfig2.class), client.gui.screen()));
+			}
+		});
 
 		LOGGER.info("Successfully loaded {}!", MOD_ID);
 	}

@@ -10,7 +10,7 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v1.config.ConfigData;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v1.gui.widget.entry.AbstractOptionEntry;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v1.gui.widget.entry.BooleanEntry;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.option.ConfigOption;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.util.TranslationUtil;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
