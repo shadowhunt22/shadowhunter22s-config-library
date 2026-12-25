@@ -11,7 +11,7 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
 
-public abstract class ConfigOption<T> {
+public abstract class AbstractConfigOption<T> {
 	private final String definition;
 	private final String translationKey;
 
@@ -20,7 +20,7 @@ public abstract class ConfigOption<T> {
 
 	private final T defaultValue;
 
-	public ConfigOption(String definition, Object config, Field field, T defaultValue) {
+	public AbstractConfigOption(String definition, Object config, Field field, T defaultValue) {
 		this.config = config;
 		this.field = field;
 		this.defaultValue = defaultValue;

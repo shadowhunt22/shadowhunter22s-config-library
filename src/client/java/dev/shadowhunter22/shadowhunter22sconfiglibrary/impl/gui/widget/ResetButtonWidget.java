@@ -6,7 +6,7 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.ShadowHunter22sConfigLibraryClient;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.DoubleConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.FloatConfigOption;
 
@@ -21,10 +21,10 @@ import org.jetbrains.annotations.ApiStatus;
 public class ResetButtonWidget extends AbstractButtonWidget {
 	private static final Identifier TEXTURE = Identifier.fromNamespaceAndPath(ShadowHunter22sConfigLibraryClient.MOD_ID, "textures/gui/reset_button.png");
 
-	private final ConfigOption<?> option;
+	private final AbstractConfigOption<?> option;
 
-	protected ResetButtonWidget(int x, int y, int width, int height, ConfigOption<?> option, PressAction action) {
-		super(x, y, width, height, Component.empty(), action);
+	public ResetButtonWidget(AbstractConfigOption<?> option, PressAction action) {
+		super(20, 20, Component.empty(), action);
 
 		this.option = option;
 
@@ -37,10 +37,6 @@ public class ResetButtonWidget extends AbstractButtonWidget {
 		} else {
 			this.active = option.getValue() != option.getDefaultValue();
 		}
-	}
-
-	public static Builder builder(ConfigOption<?> option, PressAction action) {
-		return new Builder(option, action);
 	}
 
 	private int getU() {
@@ -87,22 +83,5 @@ public class ResetButtonWidget extends AbstractButtonWidget {
 				20,
 				60
 		);
-	}
-
-	public static class Builder extends AbstractButtonWidget.Builder {
-		private final ConfigOption<?> option;
-		private final PressAction action;
-
-		public Builder(ConfigOption<?> option, PressAction action) {
-			super(action);
-
-			this.option = option;
-			this.action = action;
-		}
-
-		@Override
-		public ResetButtonWidget build() {
-			return new ResetButtonWidget(this.x, this.y, this.width, this.height, this.option, this.action);
-		}
 	}
 }

@@ -6,13 +6,10 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option;
 
 import java.lang.reflect.Field;
-import java.util.function.Function;
-
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
 
-public abstract class NumberConfigOption<T extends Number> extends ConfigOption<T> {
+public abstract class NumberConfigOption<T extends Number> extends AbstractConfigOption<T> {
 	private T min, max;
 
 	public NumberConfigOption(String definition, Object config, Field field, T min, T max, T defaultValue) {

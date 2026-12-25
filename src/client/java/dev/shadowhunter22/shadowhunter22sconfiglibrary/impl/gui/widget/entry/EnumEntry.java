@@ -8,7 +8,7 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry;
 import java.util.List;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.EnumConfigOption;
 
 import net.minecraft.client.gui.components.AbstractButton;
@@ -19,7 +19,7 @@ import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Internal
 public class EnumEntry<E extends Enum<E>> extends ConfigOptionEntry<E> {
-	public EnumEntry(ConfigManager<?> manager, ConfigOption<E> option) {
+	public EnumEntry(ConfigManager<?> manager, AbstractConfigOption<E> option) {
 		super(manager, option);
 	}
 

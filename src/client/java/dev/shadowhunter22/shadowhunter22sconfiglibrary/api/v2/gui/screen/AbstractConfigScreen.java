@@ -3,7 +3,7 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.gui.screen;
 import java.util.List;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.schema.ConfigSchema;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.ConfigOptionsList;
@@ -21,6 +21,8 @@ import net.minecraft.util.CommonColors;
 import org.apache.commons.compress.utils.Lists;
 
 public abstract class AbstractConfigScreen extends Screen {
+	// TODO: MAKE THE CONFIG SCREEN BUILDABLE WITH HELPER METHODS
+
 	protected final ConfigManager<?> manager;
 	private final Screen parent;
 
@@ -45,15 +47,19 @@ public abstract class AbstractConfigScreen extends Screen {
 	protected ConfigOptionsList createCategory(ConfigSchema.Category category) {
 		ConfigOptionsList list = new ConfigOptionsList(this.minecraft, this.width, this.height, 54);
 
-		for (ConfigOption<?> option : category.options()) {
+		for (AbstractConfigOption<?> option : category.options()) {
 			list.addOption(this.manager, option);
 		}
 
 		for (ConfigSchema.Section section : category.sections()) {
-			for (ConfigOption<?> option : section.options()) {
+			list.addSection(this.manager, section);
+
+			for (AbstractConfigOption<?> option : section.options()) {
 				list.addOption(this.manager, option);
 			}
 		}
+
+		list.refresh();
 
 		return list;
 	}

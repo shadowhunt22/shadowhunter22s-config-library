@@ -7,13 +7,12 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.typ
 
 import java.lang.reflect.Field;
 
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 
-public class BooleanConfigOption extends ConfigOption<Boolean> {
+public class BooleanConfigOption extends AbstractConfigOption<Boolean> {
 	private final Component enabled, disabled;
 
 	public BooleanConfigOption(String definition, Object config, Field field, Boolean defaultValue) {

@@ -1,10 +1,9 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.ConfigOptionsList;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.AbstractButtonWidget;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.ResetButtonWidget;
@@ -13,26 +12,24 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractButton;
-import net.minecraft.client.gui.components.AbstractStringWidget;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.network.chat.Component;
 
 import org.jetbrains.annotations.ApiStatus;
-import org.jetbrains.annotations.NotNull;
 
 @ApiStatus.Internal
 public abstract class ConfigOptionEntry<T> extends ConfigOptionsList.Entry {
 	protected final Minecraft minecraft = Minecraft.getInstance();
 
 	protected final ConfigManager<?> manager;
-	protected final ConfigOption<T> option;
+	protected final AbstractConfigOption<T> option;
 
 	private final AbstractWidget label;
 	protected final List<AbstractWidget> buttons;
 	private final AbstractButton resetButton;
 
-	public ConfigOptionEntry(ConfigManager<?> manager, ConfigOption<T> option) {
+	public ConfigOptionEntry(ConfigManager<?> manager, AbstractConfigOption<T> option) {
 		this.manager = manager;
 		this.option = option;
 
@@ -56,11 +53,11 @@ public abstract class ConfigOptionEntry<T> extends ConfigOptionsList.Entry {
 	}
 
 	protected AbstractButtonWidget buildResetButtonWidget() {
-		return ResetButtonWidget.builder(this.option, _ -> {
+		return new ResetButtonWidget(this.option, _ -> {
 			this.option.setValue(this.option.getDefaultValue());
 
 			this.update();
-		}).dimensions(this.getWidth() - 45, 0, 20, 20).build();
+		});
 	}
 
 	public void update() {

@@ -5,6 +5,9 @@
 
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.impl;
 
+import org.jetbrains.annotations.ApiStatus;
+
+@ApiStatus.Internal
 public class TranslationUtil {
 	public static String translationKey(String type, String definition) {
 		return String.format("%s.%s", type, definition);

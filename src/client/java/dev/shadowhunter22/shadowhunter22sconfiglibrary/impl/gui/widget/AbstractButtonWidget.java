@@ -19,8 +19,9 @@ import org.jetbrains.annotations.ApiStatus;
 public abstract class AbstractButtonWidget extends AbstractButton {
 	private final PressAction action;
 
-	public AbstractButtonWidget(int x, int y, int width, int height, Component text, PressAction action) {
-		super(x, y, width, height, text);
+	public AbstractButtonWidget(int width, int height, Component text, PressAction action) {
+		super(0, 0, width, height, text);
+
 		this.action = action;
 	}
 
@@ -36,25 +37,5 @@ public abstract class AbstractButtonWidget extends AbstractButton {
 	@Environment(EnvType.CLIENT)
 	public interface PressAction {
 		void onPress(AbstractButtonWidget button);
-	}
-
-	public abstract static class Builder {
-		protected final PressAction action;
-		protected int x, y, width, height;
-
-		public Builder(PressAction action) {
-			this.action = action;
-		}
-
-		public Builder dimensions(int x, int y, int width, int height) {
-			this.x = x;
-			this.y = y;
-			this.width = width;
-			this.height = height;
-
-			return this;
-		}
-
-		public abstract AbstractButtonWidget build();
 	}
 }

@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.ShadowHunter22sConfigLibrary;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.annotation.Config;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.BooleanConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.DoubleConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.type.EnumConfigOption;
@@ -88,7 +88,7 @@ public final class ConfigClassParser {
 			this.schema.categories().getLast().sections().add(new ConfigSchema.Section(id, new ArrayList<>()));
 		}
 
-		protected <T> void addOption(ConfigOption<T> configOption) {
+		protected <T> void addOption(AbstractConfigOption<T> configOption) {
 			if (this.schema.categories().isEmpty()) {
 				this.addCategory(configOption.getKey());
 			}
@@ -208,7 +208,7 @@ public final class ConfigClassParser {
 	}
 
 	@SuppressWarnings("unchecked")
-	private static <T, E extends Enum<E>> ConfigOption<?> createEnumOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
+	private static <T, E extends Enum<E>> AbstractConfigOption<?> createEnumOption(Class<T> configClass, T config, T defaultConfig, Field field) throws IllegalAccessException {
 		E[] values = ((Enum<E>) field.get(defaultConfig)).getDeclaringClass().getEnumConstants();
 		E defaultValue = (E) field.get(defaultConfig);
 

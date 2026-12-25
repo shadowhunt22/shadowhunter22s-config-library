@@ -9,12 +9,12 @@ import java.lang.reflect.Field;
 import java.util.Arrays;
 import java.util.List;
 
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
 
-public class EnumConfigOption<T extends Enum<T>> extends ConfigOption<T> {
+public class EnumConfigOption<T extends Enum<T>> extends AbstractConfigOption<T> {
 	private final T[] values;
 
 	public EnumConfigOption(String definition, Object config, Field field, T[] values, T defaultValue) {

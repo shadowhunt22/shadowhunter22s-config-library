@@ -8,7 +8,7 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.gui.widget.entry;
 import java.util.List;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigManager;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.ConfigOption;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.NumberConfigOption;
 
 import net.minecraft.client.gui.components.AbstractSliderButton;
@@ -23,7 +23,7 @@ import org.jetbrains.annotations.ApiStatus;
 public class SliderEntry<T extends Number> extends ConfigOptionEntry<T> {
 	OptionSliderButton slider;
 
-	public SliderEntry(ConfigManager<?> manager, ConfigOption<T> option) {
+	public SliderEntry(ConfigManager<?> manager, AbstractConfigOption<T> option) {
 		super(manager, option);
 	}
 
