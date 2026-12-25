@@ -18,6 +18,8 @@ public class ConfigManager<T> {
 
 	private final AbstractSerializer<T> serializer;
 
+	public final ConfigHooks hooks =  new ConfigHooks();
+
 	public ConfigManager(Class<T> configClass, Function<Path, AbstractSerializer<T>> serializer) {
 		if (!configClass.isAnnotationPresent(Config.class)) {
 			throw new IllegalArgumentException(String.format("%s is missing @Config!", configClass.getName()));
@@ -35,6 +37,8 @@ public class ConfigManager<T> {
 
 	public void save() {
 		this.serializer.serialize(this.config);
+
+		this.hooks.afterSave.invoker().afterSave();
 	}
 
 	private T load(Class<T> configClass) {

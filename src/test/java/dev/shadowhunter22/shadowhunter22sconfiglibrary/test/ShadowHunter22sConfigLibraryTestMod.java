@@ -50,6 +50,11 @@ public class ShadowHunter22sConfigLibraryTestMod implements ClientModInitializer
 	public void onInitializeClient() {
 		// new TestConfigMigration().migrate();
 
+		ConfigRegistry.getConfigManager(TestConfig2.class).hooks.afterChange.register((option) -> {
+			System.out.println(option.getValue());
+			System.out.println(option.getDefaultValue());
+		});
+
 		ClientTickEvents.START_CLIENT_TICK.register(client -> {
 			if (this.keyMapping.consumeClick()) {
 				// client.gui.setScreen(ConfigRegistry.getConfigScreen(TestConfig.class, client.gui.screen()).get());

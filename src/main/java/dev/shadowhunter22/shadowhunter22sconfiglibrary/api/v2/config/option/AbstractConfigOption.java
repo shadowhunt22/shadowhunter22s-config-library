@@ -6,7 +6,9 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option;
 
 import java.lang.reflect.Field;
+import java.util.Objects;
 
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigRegistry;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
 
 import net.minecraft.network.chat.Component;
@@ -53,11 +55,19 @@ public abstract class AbstractConfigOption<T> {
 	}
 
 	public void setValue(T value) {
+		if (Objects.equals(value, this.getValue())) {
+			return;
+		}
+
 		try {
 			this.field.set(this.config, value);
 		} catch (IllegalAccessException e) {
 			throw new RuntimeException(e);
 		}
+
+		ConfigRegistry.getConfigManager(
+				this.config.getClass()
+		).hooks.afterChange.invoker().afterChange(this);
 	}
 
 	public T getDefaultValue() {

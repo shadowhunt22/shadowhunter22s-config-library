@@ -1,26 +1,19 @@
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config;
 
-// TODO: REPLACE WITH AN EVENT-BASED SYSTEM
-public interface ConfigHooks {
-	/**
-	 * This method is called after a mod's config file has been migrated from {@code config_a.json} to {@code config_b.json}.
-	 * This method will only be called once unless {@code {definition}/.migration.json} does not exist or does not have a key-value pair of
-	 * {@code "migrated": true}.
-	 */
-	default void afterMigration() {
-	}
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.AbstractConfigOption;
 
-	/**
-	 * This method is called after a mod's config file's {@link ConfigManager} is instantiated.
-	 */
-	default void afterLoad() {
-	}
+import net.fabricmc.fabric.api.event.Event;
+import net.fabricmc.fabric.api.event.EventFactory;
 
+public final class ConfigHooks {
 	/**
 	 * This method is called after a save operation takes place, usually when an option has been edited by a user.
 	 */
-	default void afterSave() {
-	}
+	public final Event<AfterSave> afterSave = EventFactory.createArrayBacked(AfterSave.class, (listeners) -> () -> {
+		for (AfterSave listener : listeners) {
+			listener.afterSave();
+		}
+	});
 
 	/**
 	 * The purpose of the method is to "listen" for a change to a specific config option and then perform an operation.
@@ -44,13 +37,34 @@ public interface ConfigHooks {
 	 * @param config the config class that is emitting a change
 	 * @param key    the name of the field that is being changed
 	 */
-	default <T extends ConfigHooks> void afterChange(Class<T> config, String key) {
-	}
+	public final Event<AfterChange> afterChange = EventFactory.createArrayBacked(AfterChange.class, (listeners) -> (option) -> {
+		for (AfterChange listener : listeners) {
+			listener.afterChange(option);
+		}
+	});
 
 	/**
 	 * This method is called when a screen extending {@link AbstractConfigScreen}
 	 * has been closed.
 	 */
-	default void afterScreenClose() {
+	public final Event<AfterScreenClose> afterScreenClose = EventFactory.createArrayBacked(AfterScreenClose.class, (listeners) -> () -> {
+		for (AfterScreenClose listener : listeners) {
+			listener.afterScreenClose();
+		}
+	});
+
+	@FunctionalInterface
+	public interface AfterSave {
+		void afterSave();
+	}
+
+	@FunctionalInterface
+	public interface AfterChange {
+		void afterChange(AbstractConfigOption<?> option);
+	}
+
+	@FunctionalInterface
+	public interface AfterScreenClose {
+		void afterScreenClose();
 	}
 }

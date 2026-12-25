@@ -66,6 +66,8 @@ public abstract class AbstractConfigScreen extends Screen {
 
 	@Override
 	public void onClose() {
+		this.manager.hooks.afterScreenClose.invoker().afterScreenClose();
+
 		this.minecraft.gui.setScreen(this.parent);
 	}
 
