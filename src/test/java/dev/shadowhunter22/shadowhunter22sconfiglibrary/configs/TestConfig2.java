@@ -25,8 +25,8 @@ public class TestConfig2 {
 	@Config.Entry.Float(min = 0.5f, max = 1f)
 	public float FLOAT_TEST_3 = 0.5f;
 
-	@Config.Entry.Double(min = 0.5f, max = 1f)
-	public double DOUBLE_TEST_1 = 0.5f;
+	@Config.Entry.Double(min = 0.5d, max = 1d)
+	public double DOUBLE_TEST_1 = 0.5d;
 
 	public boolean TEST_3 = true;
 

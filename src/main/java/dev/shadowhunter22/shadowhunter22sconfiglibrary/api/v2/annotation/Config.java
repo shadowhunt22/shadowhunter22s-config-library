@@ -37,8 +37,8 @@ public @interface Config {
 		@Retention(RetentionPolicy.RUNTIME)
 		@Target(ElementType.FIELD)
 		@interface Double {
-			float min();
-			float max();
+			double min();
+			double max();
 		}
 	}
 

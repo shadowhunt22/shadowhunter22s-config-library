@@ -10,7 +10,7 @@ import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig3;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-public class ConfigClassParserTest {
+public class ConfigClassParserTests {
 	@Test
 	void testParsingTestConfig() {
 		ConfigManager<TestConfig> manager = new ConfigManager<>(TestConfig.class);
