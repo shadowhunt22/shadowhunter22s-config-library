@@ -21,10 +21,13 @@ import org.jetbrains.annotations.ApiStatus;
 
 @ApiStatus.Internal
 public class SliderEntry<T extends Number> extends ConfigOptionEntry<T> {
-	OptionSliderButton slider;
+	private OptionSliderButton slider;
+	private final NumberConfigOption<T> option;
 
 	public SliderEntry(ConfigManager<?> manager, AbstractConfigOption<T> option) {
 		super(manager, option);
+
+		this.option = (NumberConfigOption<T>) option;
 	}
 
 	@Override
@@ -36,18 +39,16 @@ public class SliderEntry<T extends Number> extends ConfigOptionEntry<T> {
 		);
 	}
 
+	protected double syncSlider() {
+		double min = this.option.getMin().doubleValue();
+		double max = this.option.getMax().doubleValue();
+
+		return max <= min ? 0 : Math.clamp((this.option.getValue().doubleValue() - min) / (max - min), 0, 1);
+	}
+
 	private class OptionSliderButton extends AbstractSliderButton {
-		private final NumberConfigOption<T> option;
-
-		public OptionSliderButton() {
-			NumberConfigOption<T> option = (NumberConfigOption<T>) SliderEntry.this.option;
-			double min = option.getMin().doubleValue();
-			double max = option.getMax().doubleValue();
-			double value = (option.getValue().doubleValue() - min) / (max - min);
-
-			super(SliderEntry.this.getWidth() - 151, 0, 105, 20, CommonComponents.EMPTY, value);
-
-			this.option = option;
+		private OptionSliderButton() {
+			super(SliderEntry.this.getWidth() - 151, 0, 105, 20, CommonComponents.EMPTY, SliderEntry.this.syncSlider());
 
 			this.updateMessage();
 		}
@@ -59,17 +60,10 @@ public class SliderEntry<T extends Number> extends ConfigOptionEntry<T> {
 
 		@Override
 		protected void applyValue() {
-			double value = Mth.lerp(this.value, this.option.getMin().doubleValue(), this.option.getMax().doubleValue());
+			double value = Mth.lerp(this.value, SliderEntry.this.option.getMin().doubleValue(), SliderEntry.this.option.getMax().doubleValue());
 
-			SliderEntry.this.option.setValue(this.option.converter(value));
+			SliderEntry.this.option.setValue(SliderEntry.this.option.converter(value));
 			SliderEntry.this.update();
-		}
-
-		protected double syncSlider() {
-			double min = this.option.getMin().doubleValue();
-			double max = this.option.getMax().doubleValue();
-
-			return max <= min ? 0 : Math.clamp((this.option.getValue().doubleValue() - min) / (max - min), 0, 1);
 		}
 	}
 
@@ -77,6 +71,6 @@ public class SliderEntry<T extends Number> extends ConfigOptionEntry<T> {
 	public void update() {
 		super.update();
 
-		this.slider.setValue(this.slider.syncSlider());
+		this.slider.setValue(this.syncSlider());
 	}
 }

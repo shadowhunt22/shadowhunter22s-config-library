@@ -8,9 +8,6 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.typ
 import java.lang.reflect.Field;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.NumberConfigOption;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
-
-import net.minecraft.network.chat.Component;
 
 public class FloatConfigOption extends NumberConfigOption<Float> {
 	public FloatConfigOption(String definition, Object config, Field field, Float min, Float max, Float defaultValue) {

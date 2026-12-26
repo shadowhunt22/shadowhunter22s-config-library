@@ -35,13 +35,13 @@ public class SectionEntry extends ConfigOptionsList.Entry {
 			this.getWidth() - 45,
 			20,
 			this.getText(manager.getDefinition().name()),
-			_ -> {
-				if (!COLLAPSED_SECTIONS.remove(section)) {
-					COLLAPSED_SECTIONS.add(section);
-				}
+				(_) -> {
+					if (!COLLAPSED_SECTIONS.remove(section)) {
+						COLLAPSED_SECTIONS.add(section);
+					}
 
-				list.refresh();
-			}
+					list.refresh();
+				}
 		);
 
 		this.addWidget(this.button);
@@ -66,7 +66,7 @@ public class SectionEntry extends ConfigOptionsList.Entry {
 	}
 
 	static class SectionButton extends AbstractButtonWidget {
-		public SectionButton(int width, int height, Component text, PressAction action) {
+		SectionButton(int width, int height, Component text, PressAction action) {
 			super(width, height, text, action);
 
 			this.setMessage(text);

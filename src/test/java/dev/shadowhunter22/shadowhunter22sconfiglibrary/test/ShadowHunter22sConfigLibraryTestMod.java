@@ -32,7 +32,7 @@ public class ShadowHunter22sConfigLibraryTestMod implements ClientModInitializer
 	static {
 		if (FabricLoader.getInstance().isModLoaded("shadowhunter22s-config-library")) {
 			test = ConfigRegistry.register(TestConfig.class).getConfig();
-			test2 = ConfigRegistry.register(TestConfig2.class).getConfig();
+			test2 = ConfigRegistry.register(TestConfig2.class, new TestConfigMigration()).getConfig();
 		} else {
 			test = new TestConfig();
 			test2 = new TestConfig2();
@@ -48,8 +48,6 @@ public class ShadowHunter22sConfigLibraryTestMod implements ClientModInitializer
 
 	@Override
 	public void onInitializeClient() {
-		// new TestConfigMigration().migrate();
-
 		ConfigRegistry.getConfigManager(TestConfig2.class).hooks.afterChange.register((option) -> {
 			System.out.println(option.getValue());
 			System.out.println(option.getDefaultValue());

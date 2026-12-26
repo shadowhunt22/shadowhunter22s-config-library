@@ -8,9 +8,6 @@ package dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.typ
 import java.lang.reflect.Field;
 
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.option.NumberConfigOption;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.impl.TranslationUtil;
-
-import net.minecraft.network.chat.Component;
 
 public class IntegerConfigOption extends NumberConfigOption<Integer> {
 	public IntegerConfigOption(String definition, Object config, Field field, Integer min, Integer max, Integer defaultValue) {

@@ -48,20 +48,20 @@ public class ConfigClassParserTest {
 
 		Assertions.assertEquals(1, firstCategory.sections().size());
 		Assertions.assertEquals("TEST_2", firstCategory.sections().getFirst().id());
-		Assertions.assertEquals(6, firstCategory.sections().getFirst().options().size());
+		Assertions.assertEquals(7, firstCategory.sections().getFirst().options().size());
 
 		// Category 2
 
 		ConfigSchema.Category secondCategory = schema.categories().getLast();
 
-		Assertions.assertEquals("TEST_4", secondCategory.id());
+		Assertions.assertEquals("TEST_5", secondCategory.id());
 		Assertions.assertEquals(0, secondCategory.options().size());
 		Assertions.assertEquals(2, secondCategory.sections().size());
 
 		ConfigSchema.Section firstSection = secondCategory.sections().getFirst();
 
-		Assertions.assertEquals("TEST_4", firstSection.id());
-		Assertions.assertEquals(2, firstSection.options().size());
+		Assertions.assertEquals("TEST_5", firstSection.id());
+		Assertions.assertEquals(1, firstSection.options().size());
 
 		ConfigSchema.Section secondSection = secondCategory.sections().getLast();
 

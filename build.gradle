@@ -79,7 +79,7 @@ jar {
 
 checkstyle {
 	configFile = rootProject.file("checkstyle.xml")
-	toolVersion = "10.12.1"
+	toolVersion = '10.21.4'
 }
 
 tasks.register('checkstyleAll', Checkstyle) {

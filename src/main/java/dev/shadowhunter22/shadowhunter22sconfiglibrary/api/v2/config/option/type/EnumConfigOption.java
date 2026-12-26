@@ -28,10 +28,6 @@ public class EnumConfigOption<T extends Enum<T>> extends AbstractConfigOption<T>
 		return Component.translatable(TranslationUtil.translationKey("option", this.getDefinition(), this.getKey(), String.valueOf(this.getValue())));
 	}
 
-	public T[] getValues() {
-		return this.values;
-	}
-
 	public void cycle() {
 		List<T> values = Arrays.stream(this.values).toList();
 

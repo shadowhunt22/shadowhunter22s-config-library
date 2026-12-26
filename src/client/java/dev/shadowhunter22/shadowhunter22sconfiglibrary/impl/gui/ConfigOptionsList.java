@@ -38,7 +38,7 @@ public class ConfigOptionsList extends ContainerObjectSelectionList<ConfigOption
 	}
 
 	public void addOption(ConfigManager<?> manager, AbstractConfigOption<?> option) {
-		ConfigOptionsList.Entry entry = switch(option) {
+		ConfigOptionsList.Entry entry = switch (option) {
 			case BooleanConfigOption booleanConfigOption -> new BooleanEntry(manager, booleanConfigOption);
 			case NumberConfigOption<? extends Number> numberConfigOption -> new SliderEntry<>(manager, numberConfigOption);
 			case EnumConfigOption<?> enumConfigOption -> new EnumEntry<>(manager, enumConfigOption);
@@ -88,7 +88,7 @@ public class ConfigOptionsList extends ContainerObjectSelectionList<ConfigOption
 	protected void extractListSeparators(GuiGraphicsExtractor graphics) {
 	}
 
-	public static abstract class Entry extends ContainerObjectSelectionList.Entry<Entry> {
+	public abstract static class Entry extends ContainerObjectSelectionList.Entry<Entry> {
 		private final List<AbstractWidget> widgets = new ArrayList<>();
 
 		protected <T extends AbstractWidget> T addWidget(T widget) {

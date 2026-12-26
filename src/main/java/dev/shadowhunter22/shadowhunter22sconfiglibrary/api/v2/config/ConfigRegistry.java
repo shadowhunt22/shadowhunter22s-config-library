@@ -11,7 +11,11 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.function.Function;
 
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.migration.ConfigMigration;
 import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.serializer.AbstractSerializer;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.serializer.DefaultSerializer;
+
+import org.jspecify.annotations.Nullable;
 
 /**
  * This class is used to register configs. To register a config, call {@link ConfigRegistry#register(Class)},
@@ -30,19 +34,26 @@ public class ConfigRegistry {
 	 *
 	 * @param configClass the class to serialize to JSON. If this value is null, a {@link NullPointerException} is
 	 *                    thrown.
-	 * @return a config manager that gives access to the config and all of its fields
+	 * @return a config manager that gives access to the config and all of its fields.
 	 */
 	public static <T> ConfigManager<T> register(Class<T> configClass) {
-		Objects.requireNonNull(configClass);
+		return register(configClass, null, DefaultSerializer::new);
+	}
 
-		if (ConfigRegistry.isRegistered(configClass)) {
-			throw new RuntimeException(String.format("Config '%s' already registered", configClass));
-		}
+	/**
+	 * Given a class containing config information, register a config file and return a
+	 * {@link ConfigManager} to get the config class and other relevant information.
+	 *
+	 * @param configClass the class to serialize to JSON. If this value is null, a {@link NullPointerException} is
+	 *                    thrown.
+	 * @param configMigration a migration instance to migrate an old mod config to a new one. If this value is null, a {@link NullPointerException} is
+	 *                        thrown.
+	 * @return a config manager that gives access to the config and all of its fields.
+	 */
+	public static <T> ConfigManager<T> register(Class<T> configClass, ConfigMigration configMigration) {
+		Objects.requireNonNull(configMigration);
 
-		ConfigManager<T> manager = new ConfigManager<>(configClass);
-		CONFIGS.put(configClass, manager);
-
-		return manager;
+		return register(configClass, configMigration, DefaultSerializer::new);
 	}
 
 	/**
@@ -53,9 +64,24 @@ public class ConfigRegistry {
 	 *                    thrown.
 	 * @param serializer a custom serializer used to serialize and deserialize the configClass.
 	 *                   If this value is null, a {@link NullPointerException} is thrown.
-	 * @return a config manager that gives access to the config and all of its fields
+	 * @return a config manager that gives access to the config and all of its fields.
 	 */
 	public static <T> ConfigManager<T> register(Class<T> configClass, Function<Path, AbstractSerializer<T>> serializer) {
+		return register(configClass, null, serializer);
+	}
+
+	/**
+	 * Given a class containing config information, register a config file and return a
+	 * {@link ConfigManager} to get the config class and other relevant information.
+	 *
+	 * @param configClass the class to serialize to JSON. If this value is null, a {@link NullPointerException} is
+	 *                    thrown.
+	 * @param configMigration a migration instance to migrate an old mod config to a new one.
+	 * @param serializer a custom serializer used to serialize and deserialize the configClass.
+	 *                   If this value is null, a {@link NullPointerException} is thrown.
+	 * @return a config manager that gives access to the config and all of its fields.
+	 */
+	public static <T> ConfigManager<T> register(Class<T> configClass, @Nullable ConfigMigration configMigration, Function<Path, AbstractSerializer<T>> serializer) {
 		Objects.requireNonNull(configClass);
 		Objects.requireNonNull(serializer);
 
@@ -63,7 +89,7 @@ public class ConfigRegistry {
 			throw new RuntimeException(String.format("Config '%s' already registered", configClass));
 		}
 
-		ConfigManager<T> manager = new ConfigManager<>(configClass, serializer);
+		ConfigManager<T> manager = new ConfigManager<>(configClass, configMigration, serializer);
 		CONFIGS.put(configClass, manager);
 
 		return manager;

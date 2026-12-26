@@ -19,7 +19,7 @@ import org.slf4j.LoggerFactory;
 public final class ConfigClassParser {
 	private static final Logger LOGGER = LoggerFactory.getLogger(ShadowHunter22sConfigLibrary.MOD_ID + "/ConfigSchemaReader");
 
-	private ConfigClassParser() {}
+	private ConfigClassParser() { }
 
 	public static <T> ConfigSchema parse(Class<T> configClass, ConfigManager<T> configManager) {
 		T config = configManager.getConfig();
@@ -72,7 +72,7 @@ public final class ConfigClassParser {
 	private static class Builder {
 		private final ConfigSchema schema;
 
-		public Builder() {
+		private Builder() {
 			this.schema = new ConfigSchema(new ArrayList<>());
 		}
 
@@ -195,7 +195,6 @@ public final class ConfigClassParser {
 					)
 			);
 		}
-
 
 		return new DoubleConfigOption(
 				configClass.getDeclaredAnnotation(Config.class).name(),

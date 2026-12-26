@@ -30,20 +30,20 @@ public class TestConfig2 {
 
 	public boolean TEST_3 = true;
 
-	Location TEST_4 = Location.TopLeft;
+	public boolean TEST_4 = false;
 
 	@Config.Gui.Category
 	@Config.Gui.Section
 	public boolean TEST_5 = false;
 
 	@Config.Gui.Section
-	Location TEST_6 = Location.TopRight;
+	Location TEST_6 = Location.TopLeft;
 
-	Location TEST_7 = Location.BottomLeft;
+	Location TEST_7 = Location.TopRight;
 
-	Location TEST_8 = Location.TopLeft;
+	Location TEST_8 = Location.BottomLeft;
 
-	Location TEST_9 = Location.TopLeft;
+	Location TEST_9 = Location.BottomRight;
 
 	public enum Location {
 		TopLeft,
