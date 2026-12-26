@@ -1,6 +1,6 @@
 {
   "text.config-library.TEST_2.@Category": "Category 1",
-  "text.config-library.TEST_4.@Category": "Category 2",
+  "text.config-library.TEST_5.@Category": "Category 2",
   "screen.title.config-library": "Config Library Test Config",
   "text.config-library.TEST_2.@Section": "Test 2 Section",
   "option.config-library.TEST_2": "Test 2",
@@ -9,8 +9,8 @@
   "option.config-library.FLOAT_TEST_3": "Float Test 3",
   "option.config-library.DOUBLE_TEST_1": "Double Test 1",
   "option.config-library.TEST_3": "Test 3",
-  "text.config-library.TEST_4.@Section": "Test 4 Section",
   "option.config-library.TEST_4": "Test 4",
+  "text.config-library.TEST_5.@Section": "Test 5 Section",
   "option.config-library.TEST_5": "Test 5",
   "option.config-library.TEST_5.TopLeft": "Top Left",
   "option.config-library.TEST_5.TopRight": "Top Right",

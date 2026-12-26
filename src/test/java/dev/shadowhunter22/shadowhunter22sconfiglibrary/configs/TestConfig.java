@@ -3,23 +3,21 @@
 // See LICENSE file in the project root for details.
 //
 
-package dev.shadowhunter22.shadowhunter22sconfiglibrary.test;
+package dev.shadowhunter22.shadowhunter22sconfiglibrary.configs;
 
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.annotation.Config;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.annotation.ConfigEntry;
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v1.config.ConfigData;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.annotation.Config;
 
 @Config(name = "config-library", file = "test")
-public class TestConfig implements ConfigData {
+public class TestConfig {
 	public String test1 = "Test";
 
-	@ConfigEntry.Gui.Section
-	@ConfigEntry.Integer(min = 0, max = 100)
+	@Config.Gui.Section
+	@Config.Entry.Integer(min = 0, max = 100)
 	public int test2 = 3;
 
 	public boolean test3 = true;
 
-	@ConfigEntry.Gui.Section
+	@Config.Gui.Section
 	public boolean test4 = false;
 
 	Location test5 = Location.topLeft;

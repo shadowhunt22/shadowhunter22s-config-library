@@ -5,7 +5,10 @@
 
 package dev.shadowhunter22.shadowhunter22sconfiglibrary.test;
 
-import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v1.config.ConfigRegistry;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.config.ConfigRegistry;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.api.v2.gui.screen.ConfigScreen;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig;
+import dev.shadowhunter22.shadowhunter22sconfiglibrary.configs.TestConfig2;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
@@ -29,7 +32,7 @@ public class ShadowHunter22sConfigLibraryTestMod implements ClientModInitializer
 	static {
 		if (FabricLoader.getInstance().isModLoaded("shadowhunter22s-config-library")) {
 			test = ConfigRegistry.register(TestConfig.class).getConfig();
-			test2 = ConfigRegistry.register(TestConfig2.class).getConfig();
+			test2 = ConfigRegistry.register(TestConfig2.class, new TestConfigMigration()).getConfig();
 		} else {
 			test = new TestConfig();
 			test2 = new TestConfig2();
@@ -45,12 +48,15 @@ public class ShadowHunter22sConfigLibraryTestMod implements ClientModInitializer
 
 	@Override
 	public void onInitializeClient() {
-		new TestConfigMigration().migrate();
+		ConfigRegistry.getConfigManager(TestConfig2.class).hooks.afterChange.register((option) -> {
+			System.out.println(option.getValue());
+			System.out.println(option.getDefaultValue());
+		});
 
 		ClientTickEvents.START_CLIENT_TICK.register(client -> {
 			if (this.keyMapping.consumeClick()) {
 				// client.gui.setScreen(ConfigRegistry.getConfigScreen(TestConfig.class, client.gui.screen()).get());
-				client.gui.setScreen(ConfigRegistry.getConfigScreen(TestConfig2.class, client.gui.screen()).get());
+				client.gui.setScreen(new ConfigScreen(ConfigRegistry.getConfigManager(TestConfig2.class), client.gui.screen()));
 				// client.gui.setScreen(new TestConfig2Screen(ConfigRegistry.getConfigManager(TestConfig2.class), client.gui.screen()));
 			}
 		});
